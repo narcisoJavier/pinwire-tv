@@ -4,12 +4,14 @@
 
 <br />
 
-![APK Size](https://img.shields.io/badge/APK_Size-28.5_KB-E50914?style=for-the-badge)
-![Frame Rate](https://img.shields.io/badge/60_FPS-0.00%25_Jank-16C79A?style=for-the-badge)
-![Launcher RAM](https://img.shields.io/badge/RAM-20.1_MB_PSS-3B82F6?style=for-the-badge)
-![Android TV](https://img.shields.io/badge/Android_TV-11_(SDK_30)-1E232D?style=for-the-badge)
-![Reversible](https://img.shields.io/badge/Debloat-40_Packages_Reversible-2D333B?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-0D1017?style=for-the-badge)
+<p align="center">
+  <a href="https://github.com/narcisoJavier/pinwire-tv/releases/latest"><img src="docs/assets/badge-apk.svg" alt="APK Size: 28.5 KB" height="30" /></a>&nbsp;
+  <a href="#from-25-fps-to-locked-60-fps"><img src="docs/assets/badge-fps.svg" alt="60 FPS: 0.00% Jank" height="30" /></a>&nbsp;
+  <a href="#why-this-exists"><img src="docs/assets/badge-ram.svg" alt="RAM: 20.1 MB PSS" height="30" /></a>&nbsp;
+  <a href="#step-by-step-instructions"><img src="docs/assets/badge-android.svg" alt="Android TV 11 · SDK 30" height="30" /></a>&nbsp;
+  <a href="#reverting-everything"><img src="docs/assets/badge-debloat.svg" alt="Debloat: 40 Reversible" height="30" /></a>&nbsp;
+  <a href="LICENSE"><img src="docs/assets/badge-license.svg" alt="License: MIT" height="30" /></a>
+</p>
 
 **Turn a sluggish, ad-heavy 2 GB TCL Google TV into a locked 60 FPS appliance.**  
 A custom **28.5 KB** pure-Canvas native Android TV launcher fused from **Glass Dock × Kinetic Slash**, paired with a reversible 40-package debloat script, AdGuard Private DNS, D-pad ad-blocking browsing (**TV Bro**), Philippines Wi-Fi Live TV (**M3UAndroid**), and a built-in one-click **Clear RAM** control.
@@ -211,7 +213,7 @@ This project evolved through real testing on living-room hardware:
 winget install --id Google.PlatformTools --exact --accept-source-agreements --accept-package-agreements
 ```
 
-*(Only needed if building from source instead of downloading `PinwireLauncher.apk` from [Releases](../../releases/latest):)*
+*(Only needed if building from source instead of downloading `PinwireLauncher.apk` from [Releases](https://github.com/narcisoJavier/pinwire-tv/releases/latest):)*
 - Install **OpenJDK 17** (e.g., [Adoptium Temurin 17 portable ZIP](https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jdk/hotspot/normal/eclipse)) and extract to `$env:LOCALAPPDATA\Android\jdk\jdk-17*` (or set `$env:JAVA_HOME`).
 - Download [Android Command-Line Tools](https://developer.android.com/studio#command-tools), extract to `$env:LOCALAPPDATA\Android\Sdk\cmdline-tools\latest\`, then run:
   ```powershell
@@ -227,8 +229,8 @@ Output: `pinwire-launcher\PinwireLauncher.apk` (~28.5 KB, signed and verified).
 
 ### 4. Optional: Install TV Bro (D-Pad Browser) & M3UAndroid (Live TV)
 Grab the matching APKs from their official GitHub releases and sideload over ADB (replace `<YOUR_TV_IP>`):
-- **TV Bro** (`truefedex/tv-bro`, pick `geckoExcluded.apk`, ~3.9 MB — uses built-in WebView)
-- **M3UAndroid** (`oxyroid/M3UAndroid`, pick `armeabi-v7a.apk` for 32-bit TCL TVs, ~14.4 MB)
+- **TV Bro** ([truefedex/tv-bro](https://github.com/truefedex/tv-bro/releases/latest), pick `geckoExcluded.apk`, ~3.9 MB — uses built-in WebView)
+- **M3UAndroid** ([oxyroid/M3UAndroid](https://github.com/oxyroid/M3UAndroid/releases/latest), pick `armeabi-v7a.apk` for 32-bit TCL TVs, ~14.4 MB)
 
 ```powershell
 adb connect <YOUR_TV_IP>:5555
