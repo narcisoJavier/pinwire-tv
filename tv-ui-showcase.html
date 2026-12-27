@@ -1,0 +1,1978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TCL Smart TV Pro — 10 Launcher UI Themes</title>
+<style>
+  :root {
+    --page-bg: #141517;
+    --page-surface: #1c1e22;
+    --page-border: #2c2f36;
+    --page-text: #eceef2;
+    --page-muted: #9298a4;
+    --page-accent: #f06529;
+    --radius: 10px;
+    --mono: ui-monospace, "Cascadia Mono", "Consolas", "Courier New", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--page-bg);
+    color: var(--page-text);
+    font-family: var(--sans);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+  }
+
+  button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 2px;
+  }
+
+  /* Page header */
+  .site-header {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 28px 24px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--page-border);
+  }
+  .site-header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .site-header p {
+    margin: 0;
+    color: var(--page-muted);
+    font-size: 14px;
+    max-width: 660px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--page-border);
+    background: var(--page-surface);
+    color: var(--page-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  .filter-btn:hover { color: var(--page-text); border-color: #484d59; }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--page-text);
+    color: #111214;
+    border-color: var(--page-text);
+  }
+
+  /* Gallery Grid */
+  .gallery {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 960px) {
+    .gallery { grid-template-columns: 1fr; padding: 16px; }
+  }
+
+  .card {
+    background: var(--page-surface);
+    border: 1px solid var(--page-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card[hidden] { display: none; }
+  .card.is-rec { border-color: rgba(240, 101, 41, 0.55); }
+
+  .tv-shell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+    container-type: inline-size;
+    container-name: tv;
+    user-select: none;
+  }
+
+  .card-meta {
+    padding: 14px 16px 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .card-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--page-muted);
+  }
+  .card-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--page-border);
+    color: var(--page-muted);
+  }
+  .badge.rec {
+    background: var(--page-accent);
+    border-color: var(--page-accent);
+    color: #fff;
+  }
+  .badge.safe {
+    background: #2b313c;
+    border-color: #465061;
+    color: #dce2ec;
+  }
+  .card-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--page-muted);
+    max-width: 560px;
+  }
+  .fs-btn {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border-radius: 7px;
+    border: 1px solid #3c414d;
+    background: #252830;
+    color: var(--page-text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .fs-btn:hover { background: #313540; border-color: #5b6273; }
+
+  /* Fullscreen Simulator Dialog */
+  dialog#tvDialog {
+    padding: 0;
+    border: 1px solid #343842;
+    border-radius: 12px;
+    background: #0d0e11;
+    color: var(--page-text);
+    width: min(96vw, 1320px);
+    max-width: 96vw;
+    max-height: 94vh;
+    overflow: hidden;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+  }
+  dialog#tvDialog::backdrop {
+    background: rgba(6, 7, 10, 0.86);
+    backdrop-filter: blur(6px);
+  }
+  .dlg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #262930;
+    background: #14161a;
+  }
+  .dlg-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dlg-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dlg-btn {
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #22252c;
+    border: 1px solid #343944;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .dlg-btn:hover { background: #2f333e; }
+  .dlg-stage {
+    width: 100%;
+    max-height: calc(94vh - 118px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050507;
+    padding: 10px;
+  }
+  .dlg-tv {
+    width: min(100%, calc((94vh - 138px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    container-name: tv;
+    background: #000;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
+  }
+  .dlg-foot {
+    padding: 9px 14px;
+    border-top: 1px solid #262930;
+    background: #14161a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .dlg-hint {
+    font-size: 12px;
+    color: var(--page-muted);
+    font-family: var(--mono);
+  }
+  .remote-pad {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .r-btn {
+    min-width: 34px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 5px;
+    background: #23262e;
+    border: 1px solid #393e4a;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .r-btn:hover { background: #323743; }
+  .r-btn.ok { background: var(--page-accent); border-color: var(--page-accent); color: #fff; }
+
+  /* Launch toast inside TV stage */
+  .tv-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 6cqw;
+    transform: translate(-50%, 10px);
+    background: rgba(14, 15, 18, 0.92);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 1cqw 2.4cqw;
+    border-radius: 999px;
+    font-size: 1.8cqw;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease, transform 150ms ease;
+    z-index: 40;
+    white-space: nowrap;
+  }
+  .tv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Shared TV screen base */
+  .tv-root {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--sans);
+  }
+  .tv-item { cursor: pointer; }
+
+  /* =====================================================================
+     THEME 01: HORIZON RAIL (Recommended — Cinema Ambient Strip)
+     ===================================================================== */
+  .t01 {
+    background: #0d0e11;
+    color: #f4f5f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4.5cqw 5.5cqw 4.8cqw;
+  }
+  .t01-atmo {
+    position: absolute;
+    inset: 0;
+    transition: background 260ms ease;
+    pointer-events: none;
+  }
+  .t01-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .t01-brand {
+    font-size: 1.5cqw;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    color: rgba(255,255,255,0.62);
+  }
+  .t01-status {
+    display: flex;
+    align-items: center;
+    gap: 1.4cqw;
+    font-size: 1.35cqw;
+    color: rgba(255,255,255,0.68);
+  }
+  .t01-pill {
+    padding: 0.35cqw 1.0cqw;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    font-family: var(--mono);
+    font-size: 1.1cqw;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.82);
+  }
+  .t01-clock {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #f5f6f8;
+    font-size: 1.75cqw;
+  }
+  .t01-hero {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    margin-bottom: 4.2cqw;
+  }
+  .t01-kicker {
+    font-family: var(--mono);
+    font-size: 1.2cqw;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.58);
+    margin-bottom: 0.9cqw;
+  }
+  .t01-active-name {
+    font-size: 7.4cqw;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  .t01-active-sub {
+    margin-top: 1.0cqw;
+    font-size: 1.65cqw;
+    color: rgba(255,255,255,0.72);
+  }
+  .t01-rail {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 3.4cqw;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 2.0cqw;
+  }
+  .t01-rail-item {
+    position: relative;
+    padding-bottom: 1.1cqw;
+    font-size: 2.0cqw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.44);
+    transition: color 160ms ease, transform 160ms ease;
+    transform-origin: left bottom;
+    white-space: nowrap;
+  }
+  .t01-rail-item.is-sys {
+    font-size: 1.45cqw;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+  }
+  .t01-rail-sep {
+    width: 1px;
+    height: 2.0cqw;
+    background: rgba(255,255,255,0.18);
+    margin-bottom: 1.1cqw;
+  }
+  .t01-rail-item.active {
+    color: #ffffff;
+    transform: scale(1.12);
+  }
+  .t01-rail-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.28cqw;
+    background: var(--item-accent, #ffffff);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms ease;
+  }
+  .t01-rail-item.active::after { transform: scaleX(1); }
+
+  /* =====================================================================
+     THEME 02: TELETEXT 888
+     ===================================================================== */
+  .t02 {
+    background: #050608;
+    color: #ffffff;
+    font-family: var(--mono);
+    padding: 3.2cqw 4.5cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .t02::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.03) 0px,
+      rgba(255,255,255,0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+  }
+  .t02-hdr {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.9cqw;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    border-bottom: 0.35cqw solid #ffffff;
+    padding-bottom: 1.1cqw;
+    color: #ffff00;
+  }
+  .t02-banner {
+    background: #0000cc;
+    color: #ffff00;
+    padding: 1.3cqw 2.0cqw;
+    font-size: 3.3cqw;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-align: center;
+    margin: 1.6cqw 0;
+  }
+  .t02-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7cqw;
+    margin-bottom: auto;
+  }
+  .t02-row {
+    display: grid;
+    grid-template-columns: 7.5cqw 1fr auto;
+    align-items: center;
+    padding: 0.8cqw 1.4cqw;
+    font-size: 2.35cqw;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .t02-row .pg { color: #ffff00; }
+  .t02-row.c-cyan .nm { color: #00ffff; }
+  .t02-row.c-green .nm { color: #00ff44; }
+  .t02-row.c-red .nm { color: #ff4444; }
+  .t02-row.c-white .nm { color: #ffffff; }
+  .t02-row.c-mag .nm { color: #ff66ff; }
+  .t02-row .sub { font-size: 1.45cqw; color: #b8bec8; }
+  .t02-row.active {
+    background: #ffff00;
+    color: #050608;
+  }
+  .t02-row.active .pg,
+  .t02-row.active .nm,
+  .t02-row.active .sub { color: #050608; }
+  .t02-fastext {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2cqw;
+    font-size: 1.55cqw;
+    font-weight: 700;
+    text-align: center;
+    padding-top: 1.2cqw;
+    border-top: 0.25cqw solid #333;
+  }
+  .t02-ft-r { color: #ff4444; }
+  .t02-ft-g { color: #00ff44; }
+  .t02-ft-y { color: #ffff00; }
+  .t02-ft-b { color: #4499ff; }
+
+  /* =====================================================================
+     THEME 03: SWISS GRID 1968 (Light Matte Architectural)
+     ===================================================================== */
+  .t03 {
+    background: #ece9e1;
+    color: #151513;
+    display: grid;
+    grid-template-columns: 31% 1fr 1fr;
+    grid-template-rows: 22% 1fr 1fr 16%;
+  }
+  .t03-cell {
+    border-right: 0.16cqw solid #1d1d1a;
+    border-bottom: 0.16cqw solid #1d1d1a;
+    padding: 1.8cqw 2.2cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background-color 120ms ease, color 120ms ease;
+    overflow: hidden;
+  }
+  .t03-cell.no-r { border-right: 0; }
+  .t03-cell.no-b { border-bottom: 0; }
+  .t03-brand {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    justify-content: space-between;
+  }
+  .t03-clock {
+    font-size: 5.5cqw;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+  .t03-meta {
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .t03-hdr-r {
+    grid-column: 2 / 4;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.4cqw;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .t03-hdr-dot {
+    width: 1.6cqw;
+    height: 1.6cqw;
+    background: #e03c1f;
+    border-radius: 50%;
+  }
+  .t03-app-num {
+    font-size: 4.5cqw;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+  .t03-app-name {
+    font-size: 2.8cqw;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .t03-app-sub {
+    font-family: var(--mono);
+    font-size: 1.05cqw;
+    letter-spacing: 0.08em;
+    opacity: 0.72;
+    margin-top: 0.4cqw;
+  }
+  .t03-cell.tv-item.active {
+    background: #e03c1f;
+    color: #fffdf8;
+  }
+  .t03-foot-l {
+    grid-column: 1;
+    grid-row: 4;
+    flex-direction: row;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 1.1cqw;
+    letter-spacing: 0.08em;
+  }
+  .t03-sys {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.75cqw;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* =====================================================================
+     THEME 04: SPLIT-FLAP GATE (Airport Departure Board)
+     ===================================================================== */
+  .t04 {
+    background: #0e0f12;
+    color: #f4f1e8;
+    padding: 3.6cqw 4.2cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-family: var(--mono);
+  }
+  .t04-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #2b2e35;
+    padding-bottom: 1.4cqw;
+  }
+  .t04-title {
+    font-family: var(--sans);
+    font-size: 2.0cqw;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: #f2a900;
+  }
+  .t04-meta {
+    font-size: 1.3cqw;
+    color: #8f95a0;
+    letter-spacing: 0.1em;
+  }
+  .t04-board {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2cqw;
+    margin: auto 0;
+  }
+  .t04-row {
+    display: grid;
+    grid-template-columns: 7.5cqw 1fr 12cqw;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 0.5cqw 0.8cqw;
+    border-radius: 0.6cqw;
+    transition: background-color 140ms ease;
+  }
+  .t04-row.active { background: #181a1f; }
+  .t04-gate {
+    font-size: 1.6cqw;
+    font-weight: 700;
+    color: #7d838e;
+    text-align: center;
+  }
+  .t04-row.active .t04-gate { color: #f2a900; }
+  .t04-flaps {
+    display: flex;
+    gap: 0.42cqw;
+  }
+  .flap {
+    position: relative;
+    width: 3.1cqw;
+    height: 4.5cqw;
+    background: #1b1d22;
+    border: 1px solid #2d3038;
+    border-radius: 0.35cqw;
+    display: grid;
+    place-items: center;
+    font-size: 2.8cqw;
+    font-weight: 700;
+    color: #a8abb2;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.45);
+  }
+  .flap::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: #0a0b0d;
+  }
+  .t04-row.active .flap {
+    background: #22252b;
+    color: #faf6eb;
+    border-color: #464b57;
+  }
+  .t04-status {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.8cqw;
+    font-size: 1.25cqw;
+    letter-spacing: 0.12em;
+    color: #5e6470;
+  }
+  .t04-lamp {
+    width: 1.0cqw;
+    height: 1.0cqw;
+    border-radius: 50%;
+    background: #2c3038;
+  }
+  .t04-row.active .t04-status { color: #f2a900; font-weight: 700; }
+  .t04-row.active .t04-lamp {
+    background: #f2a900;
+    box-shadow: 0 0 10px rgba(242, 169, 0, 0.8);
+  }
+  .t04-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15cqw;
+    color: #6b717c;
+    border-top: 1px solid #23262c;
+    padding-top: 1.0cqw;
+  }
+
+  /* =====================================================================
+     THEME 05: GLASS DOCK (Safe Modern Minimal Pick)
+     ===================================================================== */
+  .t05 {
+    background: radial-gradient(circle at 22% 18%, #2d3c52 0%, #18202c 52%, #0e131b 100%);
+    color: #f3f6fa;
+    padding: 4.2cqw 5.2cqw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .t05-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .t05-pills {
+    display: flex;
+    gap: 1.0cqw;
+  }
+  .t05-pill {
+    padding: 0.65cqw 1.5cqw;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    font-size: 1.25cqw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+    transition: background-color 140ms ease, transform 140ms ease, color 140ms ease;
+  }
+  .t05-pill.active {
+    background: #ffffff;
+    color: #10141c;
+    transform: scale(1.06);
+  }
+  .t05-center {
+    text-align: center;
+    margin: auto 0;
+  }
+  .t05-clock {
+    font-size: 11.2cqw;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .t05-date {
+    margin-top: 1.1cqw;
+    font-size: 1.75cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.68);
+  }
+  .t05-dock {
+    display: flex;
+    gap: 1.8cqw;
+    padding: 1.5cqw 2.0cqw;
+    border-radius: 2.2cqw;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(18px);
+  }
+  .t05-tile {
+    width: 14.5cqw;
+    padding: 1.5cqw 1.0cqw 1.2cqw;
+    border-radius: 1.4cqw;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9cqw;
+    transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+  .t05-tile.active {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.65);
+    transform: translateY(-0.8cqw) scale(1.06);
+  }
+  .t05-ico {
+    width: 4.8cqw;
+    height: 4.8cqw;
+    border-radius: 1.1cqw;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 2.5cqw;
+    color: #fff;
+  }
+  .t05-lbl {
+    font-size: 1.35cqw;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+  }
+
+  /* =====================================================================
+     THEME 06: E-INK PAPER (Matte Monochrome Editorial Front Page)
+     ===================================================================== */
+  .t06 {
+    background: #f4f2ec;
+    color: #111111;
+    padding: 3.4cqw 5.0cqw 3.0cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .t06-mast {
+    border-top: 0.35cqw solid #111111;
+    border-bottom: 0.14cqw solid #111111;
+    padding: 1.2cqw 0 1.0cqw;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .t06-mast h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 3.6cqw;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .t06-mast span {
+    font-family: var(--mono);
+    font-size: 1.25cqw;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .t06-body {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 3.6cqw;
+    flex: 1;
+    padding: 2.6cqw 0;
+  }
+  .t06-col-l {
+    border-right: 0.14cqw solid #111111;
+    padding-right: 2.6cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .t06-time {
+    font-family: var(--serif);
+    font-size: 6.2cqw;
+    line-height: 0.95;
+    font-weight: 700;
+  }
+  .t06-note {
+    font-family: var(--serif);
+    font-size: 1.45cqw;
+    line-height: 1.45;
+    color: #2f2f2c;
+  }
+  .t06-index {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.55cqw;
+  }
+  .t06-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0.75cqw 1.4cqw;
+    border-bottom: 0.12cqw solid #cfccc3;
+    transition: background-color 110ms ease, color 110ms ease;
+  }
+  .t06-row .nm {
+    font-size: 2.6cqw;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .t06-row .ds {
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #51504b;
+  }
+  .t06-row.active {
+    background: #111111;
+    color: #f4f2ec;
+    border-bottom-color: #111111;
+  }
+  .t06-row.active .ds { color: #d8d5cc; }
+  .t06-foot {
+    border-top: 0.25cqw double #111111;
+    padding-top: 0.9cqw;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 1.15cqw;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* =====================================================================
+     THEME 07: HI-FI FACEPLATE (1970s Braun / Dieter Rams Hardware Receiver)
+     ===================================================================== */
+  .t07 {
+    background:
+      repeating-linear-gradient(to bottom, rgba(255,255,255,0.08) 0px, rgba(0,0,0,0.03) 2px, transparent 4px),
+      linear-gradient(180deg, #d2d4cf 0%, #c1c3bd 100%);
+    color: #202220;
+    padding: 4.0cqw 4.8cqw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .t07-vfd {
+    background: #141c17;
+    border: 0.35cqw solid #3a3d39;
+    border-radius: 0.8cqw;
+    padding: 2.0cqw 2.6cqw;
+    box-shadow: inset 0 4px 18px rgba(0,0,0,0.75);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: #84e69e;
+    font-family: var(--mono);
+  }
+  .t07-vfd-main {
+    font-size: 4.4cqw;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 12px rgba(132, 230, 158, 0.48);
+    line-height: 1;
+  }
+  .t07-vfd-sub {
+    font-size: 1.2cqw;
+    color: #5ea873;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5cqw;
+  }
+  .t07-vfd-r {
+    text-align: right;
+    font-size: 1.3cqw;
+    line-height: 1.5;
+    color: #70cc88;
+  }
+  .t07-deck {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 4.0cqw;
+    align-items: center;
+    padding-top: 2.0cqw;
+  }
+  .t07-dial-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2cqw;
+  }
+  .t07-dial {
+    position: relative;
+    width: 17.5cqw;
+    height: 17.5cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #40423f 0%, #232522 65%, #161715 100%);
+    border: 0.35cqw solid #8f928b;
+    box-shadow: 0 1.0cqw 2.0cqw rgba(0,0,0,0.38), inset 0 1px 2px rgba(255,255,255,0.22);
+    transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+  }
+  .t07-dial::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 1.4cqw;
+    width: 0.55cqw;
+    height: 4.0cqw;
+    background: #ff5e1f;
+    border-radius: 99px;
+    transform: translateX(-50%);
+  }
+  .t07-dial-cap {
+    font-family: var(--mono);
+    font-size: 1.1cqw;
+    letter-spacing: 0.14em;
+    color: #464944;
+    font-weight: 700;
+  }
+  .t07-selectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3cqw 2.2cqw;
+  }
+  .t07-btn {
+    display: flex;
+    align-items: center;
+    gap: 1.1cqw;
+    padding: 1.15cqw 1.4cqw;
+    background: #d7d9d4;
+    border: 1px solid #969991;
+    border-bottom: 0.28cqw solid #868981;
+    border-radius: 0.4cqw;
+    font-size: 1.65cqw;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 120ms ease, transform 120ms ease;
+  }
+  .t07-led {
+    width: 1.05cqw;
+    height: 1.05cqw;
+    border-radius: 50%;
+    background: #8d9088;
+    border: 1px solid #5c5f58;
+    flex-shrink: 0;
+  }
+  .t07-btn.active {
+    background: #232522;
+    color: #f3f3ee;
+    border-color: #161715;
+    transform: translateY(1px);
+  }
+  .t07-btn.active .t07-led {
+    background: #ff5e1f;
+    border-color: #ff5e1f;
+    box-shadow: 0 0 9px rgba(255, 94, 31, 0.9);
+  }
+  .t07-brand {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 1.1cqw;
+    letter-spacing: 0.16em;
+    color: #4f524c;
+    border-top: 1px solid #9fa29a;
+    padding-top: 0.9cqw;
+  }
+
+  /* =====================================================================
+     THEME 08: RADAR DIAL (4-Way Cardinal Compass)
+     ===================================================================== */
+  .t08 {
+    background: #0a1114;
+    color: #e6f4f1;
+    display: grid;
+    place-items: center;
+  }
+  .t08-ring {
+    position: relative;
+    width: 34cqw;
+    height: 34cqw;
+    border-radius: 50%;
+    border: 0.15cqw solid rgba(69, 240, 197, 0.25);
+    display: grid;
+    place-items: center;
+  }
+  .t08-ring::before {
+    content: "";
+    position: absolute;
+    inset: 4.5cqw;
+    border-radius: 50%;
+    border: 1px dashed rgba(69, 240, 197, 0.22);
+  }
+  .t08-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from -35deg, rgba(69, 240, 197, 0.28) 0deg 70deg, transparent 70deg 360deg);
+    transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+    pointer-events: none;
+  }
+  .t08-core {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    background: #0d161a;
+    border: 1px solid rgba(69, 240, 197, 0.35);
+    width: 15cqw;
+    height: 15cqw;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .t08-core-lbl {
+    font-family: var(--mono);
+    font-size: 1.0cqw;
+    color: #45f0c5;
+    letter-spacing: 0.16em;
+  }
+  .t08-core-val {
+    font-size: 2.35cqw;
+    font-weight: 800;
+    margin-top: 0.3cqw;
+    letter-spacing: 0.02em;
+  }
+  .t08-core-sub {
+    font-size: 1.05cqw;
+    color: #84a5a0;
+    margin-top: 0.3cqw;
+    font-family: var(--mono);
+  }
+  .t08-dir {
+    position: absolute;
+    z-index: 4;
+    padding: 0.9cqw 2.0cqw;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(12, 20, 24, 0.85);
+    font-size: 2.0cqw;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(230,244,241,0.52);
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease, transform 140ms ease;
+    white-space: nowrap;
+  }
+  .t08-dir.n { top: 4.5cqw; left: 50%; transform: translateX(-50%); }
+  .t08-dir.e { right: 5.5cqw; top: 50%; transform: translateY(-50%); }
+  .t08-dir.s { bottom: 4.5cqw; left: 50%; transform: translateX(-50%); }
+  .t08-dir.w { left: 5.5cqw; top: 50%; transform: translateY(-50%); }
+  .t08-dir.active {
+    color: #071311;
+    background: #45f0c5;
+    border-color: #45f0c5;
+  }
+  .t08-dir.n.active { transform: translateX(-50%) scale(1.06); }
+  .t08-dir.s.active { transform: translateX(-50%) scale(1.06); }
+  .t08-dir.e.active { transform: translateY(-50%) scale(1.06); }
+  .t08-dir.w.active { transform: translateY(-50%) scale(1.06); }
+  .t08-corner {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 1.25cqw;
+    letter-spacing: 0.12em;
+    color: #6b8985;
+  }
+  .t08-tl { top: 3.4cqw; left: 4.2cqw; }
+  .t08-tr { top: 3.4cqw; right: 4.2cqw; text-align: right; }
+  .t08-bl, .t08-br {
+    bottom: 3.2cqw;
+    padding: 0.5cqw 1.2cqw;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .t08-bl { left: 4.2cqw; }
+  .t08-br { right: 4.2cqw; }
+  .t08-bl.active, .t08-br.active {
+    background: #45f0c5;
+    color: #071311;
+    border-color: #45f0c5;
+    font-weight: 700;
+  }
+
+  /* =====================================================================
+     THEME 09: VERTICAL MONOLITH (OLED Edge-to-Edge Kinetic Type)
+     ===================================================================== */
+  .t09 {
+    background: #000000;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 7.5cqw;
+  }
+  .t09-edge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0.65cqw;
+    transition: background-color 180ms ease;
+  }
+  .t09-top {
+    position: absolute;
+    top: 3.8cqw;
+    right: 5.5cqw;
+    font-family: var(--mono);
+    font-size: 1.35cqw;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.46);
+  }
+  .t09-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.0cqw;
+  }
+  .t09-slot {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    transition: opacity 160ms ease, font-size 160ms ease, color 160ms ease;
+    white-space: nowrap;
+  }
+  .t09-slot.ghost {
+    font-size: 4.2cqw;
+    color: rgba(255,255,255,0.16);
+  }
+  .t09-slot.active {
+    font-size: 10.6cqw;
+    color: #ffffff;
+  }
+  .t09-sub {
+    margin-top: 1.6cqw;
+    font-family: var(--mono);
+    font-size: 1.35cqw;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.58);
+  }
+  .t09-sys-bar {
+    position: absolute;
+    bottom: 3.6cqw;
+    right: 5.5cqw;
+    display: flex;
+    gap: 2.2cqw;
+  }
+  .t09-sys {
+    font-family: var(--mono);
+    font-size: 1.25cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.40);
+    padding-bottom: 0.4cqw;
+    border-bottom: 2px solid transparent;
+  }
+  .t09-sys.active {
+    color: #ffffff;
+    border-bottom-color: var(--item-accent, #fff);
+  }
+
+  /* =====================================================================
+     THEME 10: KINETIC SLASH (Slanted Full-Height Broadcast Ribbons)
+     ===================================================================== */
+  .t10 {
+    background: #0c0d10;
+    color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+  }
+  .t10-ribbons {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    padding: 0 2.5cqw;
+    gap: 0.7cqw;
+  }
+  .t10-band {
+    position: relative;
+    flex: 1;
+    transform: skewX(-10deg);
+    background: #17191f;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: flex 240ms cubic-bezier(.2,.8,.2,1), background-color 200ms ease;
+  }
+  .t10-band.active {
+    flex: 3.1;
+    background: var(--band-color, #e50914);
+  }
+  .t10-band-inner {
+    transform: skewX(10deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 2cqw;
+  }
+  .t10-band-num {
+    font-family: var(--mono);
+    font-size: 1.4cqw;
+    letter-spacing: 0.16em;
+    opacity: 0.58;
+    margin-bottom: 0.8cqw;
+  }
+  .t10-band-name {
+    font-size: 2.35cqw;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.52);
+  }
+  .t10-band.active .t10-band-name {
+    font-size: 5.4cqw;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+  .t10-band-tag {
+    display: none;
+    margin-top: 1.2cqw;
+    padding: 0.45cqw 1.3cqw;
+    background: rgba(0,0,0,0.28);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 1.2cqw;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .t10-band.active .t10-band-tag { display: inline-block; }
+  .t10-foot {
+    height: 12%;
+    padding: 0 4.2cqw;
+    background: #0a0b0e;
+    border-top: 1px solid #22252c;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 1.25cqw;
+    letter-spacing: 0.1em;
+    color: #8b919d;
+  }
+  .t10-foot-sys {
+    display: flex;
+    gap: 2.0cqw;
+  }
+  .t10-sys {
+    padding: 0.45cqw 1.1cqw;
+    border-radius: 4px;
+    text-transform: uppercase;
+    color: #8b919d;
+  }
+  .t10-sys.active {
+    background: #f5f5f5;
+    color: #0c0d10;
+    font-weight: 700;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <h1>TCL Smart TV Pro — 10 Launcher Themes</h1>
+    <p>Every preview is live and interactive: click any item inside a screen, or hit <strong>Test Fullscreen TV</strong> to drive it with your keyboard arrows (<code>↑ ↓ ← → Enter Esc</code>) and flip themes with <code>[</code> / <code>]</code>.</p>
+  </div>
+  <div class="filter-bar" role="group" aria-label="Filter themes">
+    <button class="filter-btn" data-filter="all" aria-pressed="true">All (10)</button>
+    <button class="filter-btn" data-filter="dark" aria-pressed="false">Dark</button>
+    <button class="filter-btn" data-filter="light" aria-pressed="false">Light</button>
+    <button class="filter-btn" data-filter="minimal" aria-pressed="false">Minimal</button>
+    <button class="filter-btn" data-filter="bold" aria-pressed="false">Bold</button>
+  </div>
+</header>
+
+<main class="gallery" id="gallery"></main>
+
+<dialog id="tvDialog" aria-label="Fullscreen TV Preview">
+  <div class="dlg-head">
+    <div class="dlg-title">
+      <span class="card-num" id="dlgNum">01</span>
+      <span id="dlgName">Horizon Rail</span>
+      <span class="badge rec" id="dlgBadge" hidden>Recommended</span>
+    </div>
+    <div class="dlg-actions">
+      <button class="dlg-btn" id="dlgPrevTheme" title="Previous theme ([)">◀ Prev Theme</button>
+      <button class="dlg-btn" id="dlgNextTheme" title="Next theme (])">Next Theme ▶</button>
+      <button class="dlg-btn" id="dlgClose" title="Close (Esc)">✕ Close</button>
+    </div>
+  </div>
+  <div class="dlg-stage">
+    <div class="dlg-tv" id="dlgTv"></div>
+  </div>
+  <div class="dlg-foot">
+    <span class="dlg-hint">Keys: ↑ ↓ ← → Move · Enter Open · [ ] Theme · Esc Close</span>
+    <div class="remote-pad" aria-label="On-screen TV remote">
+      <button class="r-btn" data-key="ArrowLeft" aria-label="Left">◀</button>
+      <button class="r-btn" data-key="ArrowUp" aria-label="Up">▲</button>
+      <button class="r-btn" data-key="ArrowDown" aria-label="Down">▼</button>
+      <button class="r-btn" data-key="ArrowRight" aria-label="Right">▶</button>
+      <button class="r-btn ok" data-key="Enter">OK</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const ITEMS = [
+    { id: "netflix",  idx: "01", code: "101", name: "Netflix",  short: "NETFLIX",  sub: "Streaming · 4K HDR",     accent: "#E50914", atmo: "radial-gradient(circle at 74% 34%, rgba(229,9,20,0.34), rgba(14,15,19,0.0) 58%), linear-gradient(160deg, #1b0b0e 0%, #0d0e11 72%)" },
+    { id: "youtube",  idx: "02", code: "102", name: "YouTube",  short: "YOUTUBE",  sub: "Official Google Account", accent: "#FF2A2A", atmo: "radial-gradient(circle at 76% 30%, rgba(255,42,42,0.28), rgba(14,15,19,0.0) 58%), linear-gradient(160deg, #1e0d0c 0%, #0d0e11 72%)" },
+    { id: "brave",    idx: "03", code: "103", name: "Brave",    short: "BRAVE",    sub: "Ad-Shielded Web Browser", accent: "#FB542B", atmo: "radial-gradient(circle at 74% 32%, rgba(251,84,43,0.30), rgba(14,15,19,0.0) 58%), linear-gradient(160deg, #1e120a 0%, #0d0e11 72%)" },
+    { id: "livetv",   idx: "04", code: "104", name: "Live TV",  short: "LIVE TV",  sub: "Wi-Fi Channels · M3U",    accent: "#16C79A", atmo: "radial-gradient(circle at 74% 30%, rgba(22,199,154,0.28), rgba(14,15,19,0.0) 58%), linear-gradient(160deg, #0b1b18 0%, #0d0e11 72%)" },
+    { id: "inputs",   idx: "A",  code: "901", name: "Inputs",   short: "INPUTS",   sub: "HDMI 1–3 & AV",          accent: "#8FA3BF", atmo: "radial-gradient(circle at 74% 32%, rgba(143,163,191,0.22), rgba(14,15,19,0.0) 58%), linear-gradient(160deg, #141921 0%, #0d0e11 72%)" },
+    { id: "settings", idx: "B",  code: "902", name: "Settings", short: "SETTINGS", sub: "Picture, Audio & Wi-Fi",  accent: "#9BA3AE", atmo: "radial-gradient(circle at 74% 32%, rgba(155,163,174,0.20), rgba(14,15,19,0.0) 58%), linear-gradient(160deg, #181a1f 0%, #0d0e11 72%)" }
+  ];
+
+  const THEMES = [
+    {
+      num: "01", id: "horizon-rail", name: "Horizon Rail", tags: ["dark", "minimal"], badge: "rec", badgeLabel: "Recommended",
+      desc: "Cinema matte ground that shifts color atmosphere per focused channel, with one clean typographic lower-third rail and zero card clutter."
+    },
+    {
+      num: "02", id: "teletext-888", name: "Teletext 888", tags: ["dark", "bold"], badge: null,
+      desc: "Broadcast master-control monitor with numbered pages, subtle scanlines, instant solid yellow focus bar, and Fastext bottom keys."
+    },
+    {
+      num: "03", id: "swiss-grid", name: "Swiss Grid 1968", tags: ["light", "bold"], badge: null,
+      desc: "Warm matte bone-stone architectural grid with giant numerals and a solid vermilion active block—breaks the dark-TV default."
+    },
+    {
+      num: "04", id: "split-flap", name: "Split-Flap Gate", tags: ["dark", "bold"], badge: null,
+      desc: "Anodized dark airport departure board with hinged character tiles and an amber READY lamp marking the selected channel."
+    },
+    {
+      num: "05", id: "glass-dock", name: "Glass Dock", tags: ["dark", "minimal"], badge: "safe", badgeLabel: "Safe Pick",
+      desc: "The familiar modern TV look: calm twilight slate, large centered clock, and a floating translucent pill dock with crisp app icons."
+    },
+    {
+      num: "06", id: "eink-paper", name: "E-Ink Paper", tags: ["light", "minimal"], badge: null,
+      desc: "Zero-glare matte newspaper front page pairing serif masthead and black ink inversion bar. Quiet in bright daytime rooms."
+    },
+    {
+      num: "07", id: "hifi-faceplate", name: "Hi-Fi Faceplate", tags: ["light", "bold"], badge: null,
+      desc: "1970s Braun-inspired brushed aluminum receiver with a glowing sage VFD readout, rotating selector dial, and orange LED pips."
+    },
+    {
+      num: "08", id: "radar-dial", name: "Radar Dial", tags: ["dark", "bold"], badge: null,
+      desc: "Four-way cardinal compass where one D-pad tap jumps straight to Netflix (↑), YouTube (→), Brave (↓), or Live TV (←)."
+    },
+    {
+      num: "09", id: "vertical-monolith", name: "Vertical Monolith", tags: ["dark", "minimal"], badge: null,
+      desc: "Pitch-black OLED canvas displaying one giant poster word at a time, ghosted drum neighbors, and a 4px brand-colored edge rail."
+    },
+    {
+      num: "10", id: "kinetic-slash", name: "Kinetic Slash", tags: ["dark", "bold"], badge: null,
+      desc: "Four slanted full-height broadcast ribbons; the active channel expands into flat signature color while the others fold sleek."
+    }
+  ];
+
+  function getClock() {
+    const d = new Date();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    const days = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+    const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    return {
+      time: `${hh}:${mm}`,
+      date: `${days[d.getDay()]} ${String(d.getDate()).padStart(2, "0")} ${months[d.getMonth()]}`
+    };
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+
+  function dockIconSvg(id) {
+    if (id === "netflix")  return `<span style="font-family:var(--sans);font-weight:900;">N</span>`;
+    if (id === "youtube")  return `<svg width="56%" height="56%" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`;
+    if (id === "brave")    return `<svg width="56%" height="56%" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>`;
+    return `<svg width="58%" height="58%" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg>`;
+  }
+
+  function renderTheme(themeId, focusIdx) {
+    const clk = getClock();
+    const cur = ITEMS[focusIdx];
+
+    if (themeId === "horizon-rail") {
+      return `
+        <div class="tv-root t01">
+          <div class="t01-atmo" style="background:${cur.atmo}"></div>
+          <div class="t01-top">
+            <span class="t01-brand">TCL · TV</span>
+            <div class="t01-status">
+              <span class="t01-pill">RAM 1.1 GB</span>
+              <span class="t01-pill">DNS ADGUARD</span>
+              <span class="t01-clock">${clk.time}</span>
+            </div>
+          </div>
+          <div class="t01-hero">
+            <div class="t01-kicker">${esc(cur.idx)} / ${focusIdx < 4 ? "CHANNEL" : "SYSTEM"}</div>
+            <div class="t01-active-name">${esc(cur.name)}</div>
+            <div class="t01-active-sub">${esc(cur.sub)}</div>
+          </div>
+          <div class="t01-rail">
+            ${ITEMS.map((it, i) => `
+              ${i === 4 ? `<span class="t01-rail-sep" aria-hidden="true"></span>` : ""}
+              <span class="tv-item t01-rail-item ${i >= 4 ? "is-sys" : ""} ${i === focusIdx ? "active" : ""}" data-idx="${i}" style="--item-accent:${it.accent}">${esc(it.name)}</span>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "teletext-888") {
+      const colors = ["c-red", "c-green", "c-cyan", "c-white", "c-mag", "c-cyan"];
+      return `
+        <div class="tv-root t02">
+          <div class="t02-hdr">
+            <span>P100 &nbsp;TCL-TV</span>
+            <span>${esc(clk.date)} &nbsp;${clk.time}</span>
+          </div>
+          <div class="t02-banner">HOME INDEX · AD-FREE</div>
+          <div class="t02-list">
+            ${ITEMS.map((it, i) => `
+              <div class="tv-item t02-row ${colors[i]} ${i === focusIdx ? "active" : ""}" data-idx="${i}">
+                <span class="pg">${it.code}</span>
+                <span class="nm">${esc(it.short)}</span>
+                <span class="sub">${i === focusIdx ? "ENTER ▸" : esc(it.sub.toUpperCase())}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="t02-fastext">
+            <span class="tv-item t02-ft-r" data-idx="0">NETFLIX</span>
+            <span class="tv-item t02-ft-g" data-idx="1">YOUTUBE</span>
+            <span class="tv-item t02-ft-y" data-idx="2">BRAVE</span>
+            <span class="tv-item t02-ft-b" data-idx="3">LIVE TV</span>
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "swiss-grid") {
+      return `
+        <div class="tv-root t03">
+          <div class="t03-cell t03-brand">
+            <div class="t03-clock">${clk.time}</div>
+            <div class="t03-meta">
+              ${esc(clk.date)}<br/>
+              RAM 1.1 GB FREE<br/>
+              DNS ADGUARD ON<br/>
+              LINK WIFI 5GHZ
+            </div>
+          </div>
+          <div class="t03-cell t03-hdr-r no-r">
+            <span>TCL SMART TV PRO / 06 CHANNELS</span>
+            <span class="t03-hdr-dot"></span>
+          </div>
+          ${[0,1,2,3].map((i) => {
+            const it = ITEMS[i];
+            const noR = (i === 1 || i === 3) ? "no-r" : "";
+            return `
+              <div class="tv-item t03-cell ${noR} ${i === focusIdx ? "active" : ""}" data-idx="${i}">
+                <div class="t03-app-num">${it.idx}</div>
+                <div>
+                  <div class="t03-app-name">${esc(it.name)}</div>
+                  <div class="t03-app-sub">${esc(it.sub)}</div>
+                </div>
+              </div>`;
+          }).join("")}
+          <div class="t03-cell t03-foot-l no-b">PRESS OK TO LAUNCH</div>
+          <div class="tv-item t03-cell t03-sys no-b ${focusIdx === 4 ? "active" : ""}" data-idx="4">
+            <span>A · Inputs</span><span>▸</span>
+          </div>
+          <div class="tv-item t03-cell t03-sys no-r no-b ${focusIdx === 5 ? "active" : ""}" data-idx="5">
+            <span>B · Settings</span><span>▸</span>
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "split-flap") {
+      const width = 9;
+      return `
+        <div class="tv-root t04">
+          <div class="t04-top">
+            <span class="t04-title">DEPARTURES · TCL</span>
+            <span class="t04-meta">${esc(clk.date)} &nbsp; ${clk.time} &nbsp; DNS ADGUARD</span>
+          </div>
+          <div class="t04-board">
+            ${ITEMS.map((it, i) => {
+              const chars = it.short.padEnd(width, " ").slice(0, width).split("");
+              return `
+                <div class="tv-item t04-row ${i === focusIdx ? "active" : ""}" data-idx="${i}">
+                  <span class="t04-gate">${it.idx}</span>
+                  <div class="t04-flaps">
+                    ${chars.map(ch => `<span class="flap">${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("")}
+                  </div>
+                  <div class="t04-status">
+                    <span>${i === focusIdx ? "READY" : "IDLE"}</span>
+                    <span class="t04-lamp"></span>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+          <div class="t04-foot">
+            <span>RAM 1.1 GB FREE / 2.0 GB</span>
+            <span>▲▼ SELECT · OK BOARD</span>
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "glass-dock") {
+      const bgColors = ["#c81018", "#e62117", "#ef5124", "#129e7a"];
+      return `
+        <div class="tv-root t05">
+          <div class="t05-top">
+            <span style="font-size:1.25cqw;letter-spacing:0.12em;color:rgba(255,255,255,0.58);font-family:var(--mono);">ADGUARD · 1.1 GB FREE</span>
+            <div class="t05-pills">
+              <span class="tv-item t05-pill ${focusIdx === 4 ? "active" : ""}" data-idx="4">Inputs</span>
+              <span class="tv-item t05-pill ${focusIdx === 5 ? "active" : ""}" data-idx="5">Settings</span>
+            </div>
+          </div>
+          <div class="t05-center">
+            <div class="t05-clock">${clk.time}</div>
+            <div class="t05-date">${esc(clk.date)}</div>
+          </div>
+          <div class="t05-dock">
+            ${[0,1,2,3].map(i => `
+              <div class="tv-item t05-tile ${focusIdx === i ? "active" : ""}" data-idx="${i}">
+                <div class="t05-ico" style="background:${bgColors[i]}">${dockIconSvg(ITEMS[i].id)}</div>
+                <span class="t05-lbl">${esc(ITEMS[i].name)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "eink-paper") {
+      return `
+        <div class="tv-root t06">
+          <div class="t06-mast">
+            <h3>Evening Screen</h3>
+            <span>${esc(clk.date)} · TCL EDITION</span>
+          </div>
+          <div class="t06-body">
+            <div class="t06-col-l">
+              <div class="t06-time">${clk.time}</div>
+              <div class="t06-note">
+                <strong>Selected:</strong> ${esc(cur.name)}<br/>
+                ${esc(cur.sub)}.<br/><br/>
+                Memory available: 1.1 GB.<br/>
+                DNS filtering: AdGuard active.
+              </div>
+            </div>
+            <div class="t06-index">
+              ${ITEMS.map((it, i) => `
+                <div class="tv-item t06-row ${i === focusIdx ? "active" : ""}" data-idx="${i}">
+                  <span class="nm">${it.idx} &nbsp;${esc(it.name)}</span>
+                  <span class="ds">${i === focusIdx ? "OPEN ▸" : esc(it.sub)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="t06-foot">
+            <span>NO ADS · NO TELEMETRY</span>
+            <span>▲▼ MOVE · OK OPEN</span>
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "hifi-faceplate") {
+      const angles = [-115, -68, -22, 24, 72, 118];
+      const deg = angles[focusIdx] ?? 0;
+      return `
+        <div class="tv-root t07">
+          <div class="t07-vfd">
+            <div>
+              <div class="t07-vfd-sub">CH ${cur.idx} · ${esc(cur.sub.toUpperCase())}</div>
+              <div class="t07-vfd-main">${esc(cur.short)}</div>
+            </div>
+            <div class="t07-vfd-r">
+              ${clk.time} · ${esc(clk.date)}<br/>
+              RAM 1120 MB FREE<br/>
+              DNS ADGUARD LOCKED
+            </div>
+          </div>
+          <div class="t07-deck">
+            <div class="t07-dial-wrap">
+              <div class="t07-dial" style="transform:rotate(${deg}deg)"></div>
+              <div class="t07-dial-cap">INPUT SELECTOR</div>
+            </div>
+            <div class="t07-selectors">
+              ${ITEMS.map((it, i) => `
+                <div class="tv-item t07-btn ${i === focusIdx ? "active" : ""}" data-idx="${i}">
+                  <span class="t07-led"></span>
+                  <span>${esc(it.name)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="t07-brand">
+            <span>TCL · SERIES R1</span>
+            <span>PURE RECEIVER MODE</span>
+          </div>
+        </div>`;
+    }
+
+    if (themeId === "radar-dial") {
+      // 0: Up(0deg), 1: Right(90deg), 2: Down(180deg), 3: Left(270deg)
+      const sweepDeg = focusIdx < 4 ? [0, 90, 180, 270][focusIdx] : 0;
+      const showSweep = focusIdx < 4 ? 1 : 0.15;
+      return `
+        <div class="tv-root t08">
+          <div class="t08-corner t08-tl">TCL · ${clk.time}<br/>${esc(clk.date)}</div>
+          <div class="t08-corner t08-tr">RAM 1.1 GB FREE<br/>DNS ADGUARD</div>
+          <div class="t08-ring">
+            <div class="t08-sweep" style="transform:rotate(${sweepDeg}deg);opacity:${showSweep}"></div>
+            <div class="t08-core">
+              <span class="t08-core-lbl">${cur.idx}</span>
+              <span class="t08-core-val">${esc(cur.name)}</span>
+              <span class="t08-core-sub">OK OPEN</span>
+            </div>
+          </div>
+          <div class="tv-item t08-dir n ${focusIdx === 0 ? "active" : ""}" data-idx="0">▲ Netflix</div>
+          <div class="tv-item t08-dir e ${focusIdx === 1 ? "active" : ""}" data-idx="1">YouTube ▶</div>
+          <div class="tv-item t08-dir s ${focusIdx === 2 ? "active" : ""}" data-idx="2">▼ Brave</div>
+          <div class="tv-item t08-dir w ${focusIdx === 3 ? "active" : ""}" data-idx="3">◀ Live TV</div>
+          <div class="tv-item t08-corner t08-bl ${focusIdx === 4 ? "active" : ""}" data-idx="4">A · Inputs</div>
+          <div class="tv-item t08-corner t08-br ${focusIdx === 5 ? "active" : ""}" data-idx="5">B · Settings</div>
+        </div>`;
+    }
+
+    if (themeId === "vertical-monolith") {
+      const n = ITEMS.length;
+      const prev = ITEMS[(focusIdx - 1 + n) % n];
+      const next = ITEMS[(focusIdx + 1) % n];
+      return `
+        <div class="tv-root t09" style="--item-accent:${cur.accent}">
+          <div class="t09-edge" style="background:${cur.accent}"></div>
+          <div class="t09-top">${clk.time} · RAM 1.1 GB · ADGUARD</div>
+          <div class="t09-stack">
+            <div class="tv-item t09-slot ghost" data-idx="${(focusIdx - 1 + n) % n}">${esc(prev.short)}</div>
+            <div class="tv-item t09-slot active" data-idx="${focusIdx}">${esc(cur.short)}</div>
+            <div class="tv-item t09-slot ghost" data-idx="${(focusIdx + 1) % n}">${esc(next.short)}</div>
+            <div class="t09-sub">${cur.idx} — ${esc(cur.sub)}</div>
+          </div>
+          <div class="t09-sys-bar">
+            <span class="tv-item t09-sys ${focusIdx === 4 ? "active" : ""}" data-idx="4">Inputs</span>
+            <span class="tv-item t09-sys ${focusIdx === 5 ? "active" : ""}" data-idx="5">Settings</span>
+          </div>
+        </div>`;
+    }
+
+    // kinetic-slash
+    const bandColors = ["#d60c18", "#e52d27", "#f05a28", "#0c9c8c"];
+    return `
+      <div class="tv-root t10">
+        <div class="t10-ribbons">
+          ${[0,1,2,3].map(i => `
+            <div class="tv-item t10-band ${focusIdx === i ? "active" : ""}" data-idx="${i}" style="--band-color:${bandColors[i]}">
+              <div class="t10-band-inner">
+                <span class="t10-band-num">${ITEMS[i].idx}</span>
+                <span class="t10-band-name">${esc(ITEMS[i].short)}</span>
+                <span class="t10-band-tag">${esc(ITEMS[i].sub)} · OK</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="t10-foot">
+          <span>TCL · ${clk.time} · RAM 1.1 GB · ADGUARD</span>
+          <div class="t10-foot-sys">
+            <span class="tv-item t10-sys ${focusIdx === 4 ? "active" : ""}" data-idx="4">A · Inputs</span>
+            <span class="tv-item t10-sys ${focusIdx === 5 ? "active" : ""}" data-idx="5">B · Settings</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // State per theme
+  const state = THEMES.map(() => 0);
+  const gallery = document.getElementById("gallery");
+  const dialog = document.getElementById("tvDialog");
+  const dlgTv = document.getElementById("dlgTv");
+  const dlgNum = document.getElementById("dlgNum");
+  const dlgName = document.getElementById("dlgName");
+  const dlgBadge = document.getElementById("dlgBadge");
+  let activeThemeIdx = 0;
+  let toastTimers = new WeakMap();
+
+  function showToast(container, text) {
+    let el = container.querySelector(".tv-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "tv-toast";
+      container.appendChild(el);
+    }
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(toastTimers.get(container));
+    toastTimers.set(container, setTimeout(() => el.classList.remove("show"), 1300));
+  }
+
+  function paintContainer(container, themeIdx, focusIdx) {
+    const toast = container.querySelector(".tv-toast");
+    container.innerHTML = renderTheme(THEMES[themeIdx].id, focusIdx);
+    if (toast) container.appendChild(toast);
+    container.querySelectorAll(".tv-item").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const idx = Number(el.dataset.idx);
+        const already = state[themeIdx] === idx;
+        state[themeIdx] = idx;
+        syncTheme(themeIdx);
+        if (already) {
+          showToast(container, `Launching ${ITEMS[idx].name}…`);
+        }
+      });
+    });
+  }
+
+  function syncTheme(themeIdx) {
+    const cardShell = gallery.querySelector(`.tv-shell[data-theme-idx="${themeIdx}"]`);
+    if (cardShell) paintContainer(cardShell, themeIdx, state[themeIdx]);
+    if (dialog.open && activeThemeIdx === themeIdx) {
+      paintContainer(dlgTv, themeIdx, state[themeIdx]);
+    }
+  }
+
+  function buildGallery() {
+    gallery.innerHTML = THEMES.map((t, i) => `
+      <article class="card ${t.badge === "rec" ? "is-rec" : ""}" data-tags="${t.tags.join(" ")}">
+        <div class="tv-shell" data-theme-idx="${i}"></div>
+        <div class="card-meta">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">${t.num}</span>
+              <h2 class="card-name">${esc(t.name)}</h2>
+              ${t.badge ? `<span class="badge ${t.badge}">${esc(t.badgeLabel)}</span>` : ""}
+              ${t.tags.map(tag => `<span class="badge">${esc(tag)}</span>`).join("")}
+            </div>
+            <p class="card-desc">${esc(t.desc)}</p>
+          </div>
+          <button class="fs-btn" data-open-theme="${i}">Test Fullscreen TV</button>
+        </div>
+      </article>
+    `).join("");
+
+    THEMES.forEach((_, i) => syncTheme(i));
+
+    gallery.querySelectorAll("[data-open-theme]").forEach(btn => {
+      btn.addEventListener("click", () => openDialog(Number(btn.dataset.openTheme)));
+    });
+  }
+
+  function openDialog(themeIdx) {
+    activeThemeIdx = (themeIdx + THEMES.length) % THEMES.length;
+    const t = THEMES[activeThemeIdx];
+    dlgNum.textContent = t.num;
+    dlgName.textContent = t.name;
+    if (t.badge) {
+      dlgBadge.hidden = false;
+      dlgBadge.className = `badge ${t.badge}`;
+      dlgBadge.textContent = t.badgeLabel;
+    } else {
+      dlgBadge.hidden = true;
+    }
+    paintContainer(dlgTv, activeThemeIdx, state[activeThemeIdx]);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function handleNavKey(key) {
+    const theme = THEMES[activeThemeIdx];
+    let idx = state[activeThemeIdx];
+    const n = ITEMS.length;
+
+    if (key === "Enter") {
+      showToast(dlgTv, `Launching ${ITEMS[idx].name}…`);
+      return;
+    }
+
+    if (theme.id === "radar-dial") {
+      if (key === "ArrowUp")    idx = idx === 4 ? 0 : idx === 5 ? 1 : 0;
+      else if (key === "ArrowRight") idx = idx === 4 ? 5 : 1;
+      else if (key === "ArrowDown")  idx = idx === 2 ? 4 : 2;
+      else if (key === "ArrowLeft")  idx = idx === 5 ? 4 : 3;
+    } else if (theme.id === "swiss-grid" || theme.id === "hifi-faceplate") {
+      if (key === "ArrowRight") idx = (idx + 1) % n;
+      else if (key === "ArrowLeft") idx = (idx - 1 + n) % n;
+      else if (key === "ArrowDown") idx = (idx + 2) % n;
+      else if (key === "ArrowUp")   idx = (idx - 2 + n) % n;
+    } else if (theme.id === "horizon-rail" || theme.id === "kinetic-slash" || theme.id === "glass-dock") {
+      if (key === "ArrowRight" || key === "ArrowDown") idx = (idx + 1) % n;
+      else if (key === "ArrowLeft" || key === "ArrowUp") idx = (idx - 1 + n) % n;
+    } else {
+      if (key === "ArrowDown" || key === "ArrowRight") idx = (idx + 1) % n;
+      else if (key === "ArrowUp" || key === "ArrowLeft") idx = (idx - 1 + n) % n;
+    }
+
+    state[activeThemeIdx] = idx;
+    syncTheme(activeThemeIdx);
+  }
+
+  // Filters
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      gallery.querySelectorAll(".card").forEach(card => {
+        const tags = (card.dataset.tags || "").split(" ");
+        card.hidden = f !== "all" && !tags.includes(f);
+      });
+    });
+  });
+
+  // Dialog controls
+  document.getElementById("dlgClose").addEventListener("click", () => dialog.close());
+  document.getElementById("dlgPrevTheme").addEventListener("click", () => openDialog(activeThemeIdx - 1));
+  document.getElementById("dlgNextTheme").addEventListener("click", () => openDialog(activeThemeIdx + 1));
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  document.querySelectorAll(".r-btn").forEach(btn => {
+    btn.addEventListener("click", () => handleNavKey(btn.dataset.key));
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (!dialog.open) return;
+    if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Enter"].includes(e.key)) {
+      e.preventDefault();
+      handleNavKey(e.key);
+    } else if (e.key === "[") {
+      openDialog(activeThemeIdx - 1);
+    } else if (e.key === "]") {
+      openDialog(activeThemeIdx + 1);
+    }
+  });
+
+  buildGallery();
+
+  // Keep live clocks updated each minute
+  setInterval(() => {
+    THEMES.forEach((_, i) => syncTheme(i));
+  }, 60000);
+})();
+</script>
+</body>
+</html>

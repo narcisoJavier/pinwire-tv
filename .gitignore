@@ -1,0 +1,15 @@
+# Build outputs and signing keys
+pinwire-launcher/build/
+pinwire-launcher/*.jks
+pinwire-launcher/*.idsig
+pinwire-launcher/*.apk
+
+# Downloaded third-party APKs
+apks/
+*.apk
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

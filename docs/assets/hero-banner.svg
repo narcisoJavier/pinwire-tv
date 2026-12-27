@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Pinwire TV — Glass Dock x Kinetic Slash">
+  <defs>
+    <linearGradient id="g-nf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#780910"/>
+      <stop offset="68%" stop-color="#200D12"/>
+      <stop offset="100%" stop-color="#0D1017"/>
+    </linearGradient>
+    <linearGradient id="g-yt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#801313"/>
+      <stop offset="68%" stop-color="#231014"/>
+      <stop offset="100%" stop-color="#0D1017"/>
+    </linearGradient>
+    <linearGradient id="g-tb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10376E"/>
+      <stop offset="68%" stop-color="#0E182B"/>
+      <stop offset="100%" stop-color="#0D1017"/>
+    </linearGradient>
+    <linearGradient id="g-lt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A594B"/>
+      <stop offset="68%" stop-color="#0B1E21"/>
+      <stop offset="100%" stop-color="#0D1017"/>
+    </linearGradient>
+    <linearGradient id="dock-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D222D" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#0D1017" stop-opacity="0.90"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <rect width="1280" height="420" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="420" fill="#0A0B0E"/>
+
+    <!-- 4 Kinetic Slash ribbons -->
+    <polygon points="-80,0 388,0 296,420 -80,420" fill="url(#g-nf)"/>
+    <polygon points="396,0 716,0 624,420 304,420" fill="url(#g-yt)"/>
+    <polygon points="724,0 1030,0 938,420 632,420" fill="url(#g-tb)"/>
+    <polygon points="1038,0 1360,0 1360,420 946,420" fill="url(#g-lt)"/>
+
+    <!-- Crisp diagonal accent seams -->
+    <line x1="392" y1="0" x2="300" y2="420" stroke="#E50914" stroke-width="2" stroke-opacity="0.72"/>
+    <line x1="720" y1="0" x2="628" y2="420" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.80"/>
+    <line x1="1034" y1="0" x2="942" y2="420" stroke="#16C79A" stroke-width="2" stroke-opacity="0.78"/>
+
+    <!-- Oversized subtle ribbon index watermarks -->
+    <g font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-weight="800" font-size="132" fill="#FFFFFF" fill-opacity="0.06">
+      <text x="86" y="255">01</text>
+      <text x="415" y="255">02</text>
+      <text x="735" y="255">03</text>
+      <text x="1045" y="255">04</text>
+    </g>
+
+    <!-- Soft dark vignette behind center typography -->
+    <ellipse cx="640" cy="175" rx="410" ry="96" fill="#090B10" fill-opacity="0.34"/>
+
+    <!-- Top bar: frosted status & control pills -->
+    <g font-family="Consolas, ui-monospace, monospace" font-size="12" letter-spacing="1.2">
+      <rect x="44" y="28" width="290" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <circle cx="64" cy="45" r="4" fill="#16C79A"/>
+      <text x="78" y="49" fill="#E6ECF5">ADGUARD · 60 FPS · 28.5 KB</text>
+
+      <rect x="346" y="28" width="114" height="34" rx="17" fill="#16C79A" fill-opacity="0.22" stroke="#16C79A" stroke-opacity="0.78"/>
+      <text x="403" y="49" text-anchor="middle" fill="#8FF7DC" font-weight="700">CLEAR RAM</text>
+
+      <rect x="1032" y="28" width="96" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <text x="1080" y="49" text-anchor="middle" fill="#E6ECF5" font-weight="700">INPUTS</text>
+
+      <rect x="1138" y="28" width="98" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.11" stroke="#FFFFFF" stroke-opacity="0.22"/>
+      <text x="1187" y="49" text-anchor="middle" fill="#E6ECF5" font-weight="700">SETTINGS</text>
+    </g>
+
+    <!-- Hero Title (matching Glass Dock light display clock typography) -->
+    <text x="640" y="182" text-anchor="middle" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-weight="300" font-size="78" letter-spacing="6" fill="#F7F9FC">PINWIRE TV</text>
+    <text x="640" y="216" text-anchor="middle" font-family="Consolas, ui-monospace, monospace" font-size="14" letter-spacing="3.5" fill="#D5DCE8">GLASS DOCK × KINETIC SLASH  ·  TCL ANDROID TV OVERHAUL</text>
+    <text x="640" y="242" text-anchor="middle" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="14" fill="#AEB8C8">0.00% jank · 20.1 MB PSS · 40 bloat packages disabled · Zero Gradle · 100% reversible</text>
+
+    <!-- Floating Frosted Glass Dock -->
+    <rect x="330" y="278" width="620" height="114" rx="24" fill="url(#dock-glass)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2"/>
+
+    <!-- Tile 1: Netflix -->
+    <g transform="translate(350, 294)">
+      <rect width="134" height="82" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <rect x="46" y="10" width="42" height="42" rx="10" fill="#E50914"/>
+      <text x="67" y="40" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="900" font-size="25" fill="#FFFFFF">N</text>
+      <text x="67" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#E2E7F0">Netflix</text>
+    </g>
+
+    <!-- Tile 2: YouTube -->
+    <g transform="translate(498, 294)">
+      <rect width="134" height="82" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <rect x="46" y="10" width="42" height="42" rx="10" fill="#FF2424"/>
+      <polygon points="62,22 77,31 62,40" fill="#FFFFFF"/>
+      <text x="67" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#E2E7F0">YouTube</text>
+    </g>
+
+    <!-- Tile 3: TV Bro (Focused lifted feel) -->
+    <g transform="translate(646, 288)">
+      <rect width="134" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.21" stroke="#FFFFFF" stroke-opacity="0.90" stroke-width="1.8"/>
+      <rect x="46" y="11" width="42" height="42" rx="10" fill="#3B82F6"/>
+      <path d="M67 20 L76 24 L74 34 L67 42 L60 34 L58 24 Z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+      <text x="67" y="72" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12.5" fill="#FFFFFF">TV Bro</text>
+      <rect x="44" y="80" width="46" height="3" rx="1.5" fill="#3B82F6"/>
+    </g>
+
+    <!-- Tile 4: Live TV -->
+    <g transform="translate(794, 294)">
+      <rect width="134" height="82" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <rect x="46" y="10" width="42" height="42" rx="10" fill="#16C79A"/>
+      <rect x="55" y="25" width="24" height="16" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+      <path d="M61 19 L67 25 L73 19" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="67" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#E2E7F0">Live TV</text>
+    </g>
+  </g>
+  <rect width="1280" height="420" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>
